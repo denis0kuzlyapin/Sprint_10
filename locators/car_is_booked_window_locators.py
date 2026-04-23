@@ -16,6 +16,12 @@ class CarIsBookedLocators:
         "//div[@class='order-body']//div[contains(@style, 'border-bottom')]//div[contains(@style, 'YS text')]",
     ]
 
-    ADDRESS_CAR = [By.XPATH, "//div[contains(text(), 'Адрес машины')]/preceding-sibling::div"]
-    
-    PRICE_CAR = [By.XPATH, "//div[contains(text(), 'Еще про поездку')]/following-sibling::div"]
+    ADDRESS_CAR = [
+        By.XPATH,
+        "//div[contains(text(), 'Адрес машины')]/preceding-sibling::div",
+    ]
+
+    PRICE_CAR = [
+        By.XPATH,
+        "//div[contains(text(), 'Еще про поездку')]/following-sibling::div",
+    ]

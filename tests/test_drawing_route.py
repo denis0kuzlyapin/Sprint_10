@@ -1,6 +1,4 @@
-import pytest
 import allure
-
 
 from pages.start_block import StartBlock
 from pages.route_block import RouteBlock

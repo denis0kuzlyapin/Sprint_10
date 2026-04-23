@@ -37,22 +37,22 @@ class RouteBlock(BasePage):
 
     def get_class_state_tariff_on_foot(self):
         return self.get_button_state(self.locators.TARIFF_ON_FOOT)
-    
+
     def get_class_state_book_a_car(self):
         return self.get_button_state(self.locators.BOOK_A_CAR)
-    
+
     def get_class_state_optimal_mode(self):
         return self.get_button_state(self.locators.MODE_OPTIMAL)
-    
+
     def get_class_state_mine_mode(self):
         return self.get_button_state(self.locators.MODE_MINE)
-    
+
     def get_class_state_speedy_mode(self):
         return self.get_button_state(self.locators.MODE_SPEEDY)
-    
+
     def is_call_taxi_btn_visible(self):
         return self.is_element_visible(self.locators.CALL_A_TAXI)
-    
+
     def click_mode_optimal(self):
         self.click(self.locators.MODE_OPTIMAL)
 
@@ -62,8 +62,11 @@ class RouteBlock(BasePage):
     def click_mode_speedy(self):
         self.click(self.locators.MODE_SPEEDY)
 
+    def click_call_taxi_btnl(self):
+        self.click(self.locators.CALL_A_TAXI)
+
     def wait_clickable_call_taxi_btn(self):
         self.wait_clickable(self.locators.CALL_A_TAXI)
-        
+
     def wait_clickable_book_a_car_btn(self):
         self.wait_clickable(self.locators.BOOK_A_CAR)

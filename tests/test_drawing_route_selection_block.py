@@ -1,6 +1,4 @@
-import pytest
 import allure
-
 
 from pages.start_block import StartBlock
 from pages.route_block import RouteBlock
@@ -47,7 +45,6 @@ class TestDrawingRouteSelectionBlock:
 
         with allure.step("Ввести адрес в поле 'Куда'"):
             start_block.fill_where_input(Data.ZUBOVSKY_BULVAR_37)
-            
 
         route_block = RouteBlock(driver)
 

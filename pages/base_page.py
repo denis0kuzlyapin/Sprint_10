@@ -1,6 +1,7 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
+from selenium.webdriver.common.action_chains import ActionChains
 
 from locators.base_page_locators import BaseLocators
 from constants import Url
@@ -26,6 +27,9 @@ class BasePage:
         # Кликнуть на элемент с ожиданием его кликабельности
         self.wait.until(EC.element_to_be_clickable(locator)).click()
 
+    def click_slaider(self):
+        self.wait.until(EC.element_to_be_clickable(self.base_locators.SLAIDER)).click()
+
     def wait_visible(self, locator, timeout=10):
         # Ожидать видимость элемента
         return self.wait.until(EC.visibility_of_element_located(locator))
@@ -45,58 +49,22 @@ class BasePage:
         # Получить текст элемента по локатору
         element = self.wait.until(EC.visibility_of_element_located(locator))
         return element.text
-    
+
     def get_button_state(self, locator):
-        #Получить список классов кнопки (для проверки активности)
+        # Получить список классов кнопки (для проверки активности)
         button = self.wait.until(EC.presence_of_element_located(locator))
         classes = button.get_attribute("class").split()
         return classes
 
-    def drag_and_drop_js(self, source_locator, target_locator):
-        # Перетащить элемент через JavaScript
-        source = self.find_element(source_locator)
-        target = self.find_element(target_locator)
-        script = """
-            function simulateDragDrop(source, target) {
-                var dragStartEvent = new MouseEvent('dragstart', {
-                    view: window,
-                    bubbles: true,
-                    cancelable: true,
-                    clientX: source.getBoundingClientRect().left,
-                    clientY: source.getBoundingClientRect().top
-                });
-                var dropEvent = new MouseEvent('drop', {
-                    view: window,
-                    bubbles: true,
-                    cancelable: true,
-                    clientX: target.getBoundingClientRect().left,
-                    clientY: target.getBoundingClientRect().top
-                });
-                var dragEndEvent = new MouseEvent('dragend', {
-                    view: window,
-                    bubbles: true,
-                    cancelable: true,
-                    clientX: target.getBoundingClientRect().left,
-                    clientY: target.getBoundingClientRect().top
-                });
-                source.dispatchEvent(dragStartEvent);
-                target.dispatchEvent(dropEvent);
-                source.dispatchEvent(dragEndEvent);
-            }
-            simulateDragDrop(arguments[0], arguments[1]);
-        """
-        self.driver.execute_script(script, source, target)
+    def hover(self, locator):
+        element = self.wait.until(EC.visibility_of_element_located(locator))
+        action = ActionChains(self.driver)
+        action.move_to_element(element).perform()
 
-    def scroll_to_element_in_container(self, container_locator, element_locator):
-        # Прокрутить внутренний контейнер
-        container = self.find_element(container_locator)
-        element = self.find_element(element_locator)
-        self.driver.execute_script(
-            """
-            arguments[0].scrollTop = arguments[1].offsetTop - arguments[0].offsetHeight/2;
-        """,
-            container,
-            element,
+    # Дождаться исчезновения окна с поиском машины
+    def wait_for_window_to_disappear(self, locator, timeout=30):
+        WebDriverWait(self.driver, timeout).until(
+            EC.invisibility_of_element_located(locator)
         )
 
     def wait_until_true(self, condition, timeout=10):

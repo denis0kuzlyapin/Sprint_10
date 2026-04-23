@@ -9,7 +9,7 @@ from pages.start_block import StartBlock
 @pytest.fixture(params=["chrome"])
 def driver(request):
 
-    driver = BrowserFactory.get_driver(request.param, headless=False)
+    driver = BrowserFactory.get_driver(request.param, headless=True)
     driver.delete_all_cookies()
     yield driver
     driver.quit()
